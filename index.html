@@ -1,16 +1,69 @@
-<!-- Screen 3 -->
-<div id="isiSurat" class="screen">
-  <h2>Semangat ya Tasyaa ❤️</h2>
-  <p>
-    Sayangku Tasyaa, aku tau sekarang kamu lagi sakit dan juga sedang persiapan masuk kuliah.  
-    Aku yakin kamu bisa melewati semuanya dengan kuat 💪  
-    Cepat sembuh ya cintaku, biar kita bisa main Roblox bareng lagi dan bikin momen seru-seru seperti dulu.  
-    Aku selalu dukung kamu, jangan pernah merasa sendirian ya 🤍
-  </p>
-  <div>
-    <img src="foto1.jpg" alt="Foto 1">
-    <img src="foto2.jpg" alt="Foto 2">
-    <img src="foto3.jpg" alt="Foto 3">
-  </div>
-  <button class="lanjut" onclick="nextScreen('isiSurat','loveAnim')">Lanjut</button>
-</div>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Untuk Tasyaa ❤️</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      background: #000;
+      color: #fff;
+    }
+
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      width: 100vw;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Screen 1 - Logo Roblox */
+    #logoScreen {
+      background: pink;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    #logoScreen img {
+      width: 60vw;
+      max-width: 280px;
+    }
+
+    .title {
+      font-size: 6vw;
+      margin: 20px 0;
+      color: white;
+      font-weight: bold;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.8; }
+    }
+
+    .lanjut {
+      margin-top: 20px;
+      padding: 12px 30px;
+      font-size: 5vw;
+      max-font-size: 22px;
+      background: white;
+      color: pink;
+      border: none;
+      border-radius: 8px;
+      cursor:
