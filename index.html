@@ -10,8 +10,8 @@
       padding: 0;
       font-family: 'Poppins', sans-serif;
       overflow: hidden;
-      background: #000;
-      color: #fff;
+      width: 100%;
+      height: 100%;
     }
 
     .screen {
@@ -66,4 +66,153 @@
       color: pink;
       border: none;
       border-radius: 8px;
-      cursor:
+      cursor: pointer;
+      font-weight: bold;
+      animation: fadeInUp 2s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Screen 2 - Surat */
+    #suratScreen {
+      background: pink;
+      position: relative;
+    }
+    .love {
+      position: absolute;
+      font-size: 24px;
+      animation: fall 4s linear infinite;
+      color: red;
+    }
+    @keyframes fall {
+      0% { top: -10%; opacity: 1; }
+      100% { top: 110%; opacity: 0; }
+    }
+    .surat {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      color: black;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    /* Screen 3 - Isi Surat */
+    #isiSurat {
+      background: #fff;
+      color: #000;
+      padding: 20px;
+      text-align: center;
+    }
+    #isiSurat img {
+      width: 100px;
+      height: 150px;
+      object-fit: cover;
+      margin: 10px;
+      border-radius: 10px;
+    }
+
+    /* Screen 4 - Animasi Cinta */
+    #loveAnim {
+      background: black;
+      color: pink;
+      font-size: 40px;
+      font-weight: bold;
+      flex-direction: column;
+    }
+    .heart {
+      position: relative;
+      width: 100px;
+      height: 90px;
+      margin-bottom: 20px;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 90px;
+      background: red;
+      border-radius: 50px 50px 0 0;
+      top: 0;
+    }
+    .heart::before {
+      left: 50px;
+      transform: rotate(-45deg);
+      transform-origin: 0 100%;
+    }
+    .heart::after {
+      left: 0;
+      transform: rotate(45deg);
+      transform-origin: 100% 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen 1 -->
+  <div id="logoScreen" class="screen active">
+    <img src="roblox-logo.png" alt="Roblox Logo">
+    <h1 class="title">Selamat Datang Tasyaa ❤️</h1>
+    <button onclick="nextScreen('logoScreen','suratScreen')" class="lanjut">Mulai</button>
+  </div>
+
+  <!-- Screen 2 -->
+  <div id="suratScreen" class="screen">
+    <div class="surat" onclick="nextScreen('suratScreen','isiSurat')">
+      💌 Klik untuk membuka surat
+    </div>
+  </div>
+
+  <!-- Screen 3 -->
+  <div id="isiSurat" class="screen">
+    <h2>Semangat ya Tasyaa ❤️</h2>
+    <p>
+      Sayangku Tasyaa, aku tau sekarang kamu lagi sakit dan juga sedang persiapan masuk kuliah.  
+      Aku yakin kamu bisa melewati semuanya dengan kuat 💪  
+      Cepat sembuh ya cintaku, biar kita bisa main Roblox bareng lagi dan bikin momen seru-seru seperti dulu.  
+      Aku selalu dukung kamu, jangan pernah merasa sendirian ya 🤍
+    </p>
+    <div>
+      <img src="foto1.jpg" alt="Foto 1">
+      <img src="foto2.jpg" alt="Foto 2">
+      <img src="foto3.jpg" alt="Foto 3">
+    </div>
+    <button class="lanjut" onclick="nextScreen('isiSurat','loveAnim')">Lanjut</button>
+  </div>
+
+  <!-- Screen 4 -->
+  <div id="loveAnim" class="screen">
+    <div class="heart"></div>
+    <div>Rey ❤️ Tasyaa</div>
+  </div>
+
+  <script>
+    function nextScreen(from, to) {
+      document.getElementById(from).classList.remove("active");
+      document.getElementById(to).classList.add("active");
+    }
+
+    // Hujan love di screen surat
+    function createLove() {
+      const suratScreen = document.getElementById("suratScreen");
+      if (!suratScreen.classList.contains("active")) return;
+
+      const love = document.createElement("div");
+      love.classList.add("love");
+      love.style.left = Math.random() * 100 + "vw";
+      love.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      love.innerText = "❤️";
+      suratScreen.appendChild(love);
+
+      setTimeout(() => love.remove(), 5000);
+    }
+    setInterval(createLove, 300);
+  </script>
+
+</body>
+</html>
